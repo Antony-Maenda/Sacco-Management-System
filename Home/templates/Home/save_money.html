@@ -1,0 +1,49 @@
+{% extends "Home/base.html" %}
+
+{% load static %}
+
+{% block title %}Save Money{% endblock title %}
+
+{% block body %} 
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header mb-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container">
+        <h1 class="display-3 mb-4 animated slideInDown">Save Money</h1>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Callback Start -->
+<div class="container-fluid callback my-5 pt-5">
+    <div class="container pt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="bg-white border rounded p-4 p-sm-5 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="text-center mx-auto wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <p class="d-inline-block border rounded text-primary fw-semi-bold py-1 px-3">Save Money</p>
+                        <h1 class="display-5 mb-5">Lets Go</h1>
+                    </div>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+                        <div class="row g-3">
+                        <div class="col-sm-12">
+                            <div class="form-floating">
+                                {{ form.amount }}
+                                <label for="name">Save Amount</label>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button class="btn btn-primary w-100 py-3" type="submit">Submit Now</button>
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Callback End -->
+
+{% endblock body %}
